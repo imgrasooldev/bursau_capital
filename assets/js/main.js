@@ -76,6 +76,63 @@
     });
   }
 
+  /* Scroll-lit statement: words light up as the reader scrolls */
+  var scrubEls = document.querySelectorAll('.scrub');
+  var scrubWords = [];
+  var zoomFrames = document.querySelectorAll('.zoom-scrub');
+  var goldWords = ['long-term', 'own', 'same', 'standard.'];
+
+  scrubEls.forEach(function (el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function (word) {
+      var gold = goldWords.indexOf(word) !== -1 ? ' is-gold' : '';
+      return '<span class="scrub-word' + gold + '">' + word + '</span>';
+    }).join(' ');
+    scrubWords.push({ el: el, words: el.querySelectorAll('.scrub-word') });
+  });
+
+  function progressOf(el, startRatio, endRatio) {
+    var box = el.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var start = vh * startRatio;
+    var end = vh * endRatio - box.height;
+    var p = (start - box.top) / (start - end);
+    return Math.max(0, Math.min(1, p));
+  }
+
+  function onScrub() {
+    scrubWords.forEach(function (item) {
+      var p = reduceMotion ? 1 : progressOf(item.el, 0.85, 0.55);
+      var lit = Math.round(p * item.words.length);
+      item.words.forEach(function (w, i) {
+        w.classList.toggle('is-lit', i < lit);
+      });
+    });
+    if (!reduceMotion) {
+      zoomFrames.forEach(function (frame) {
+        var img = frame.querySelector('img');
+        var box = frame.getBoundingClientRect();
+        if (!img || box.bottom < 0 || box.top > window.innerHeight) {
+          return;
+        }
+        var p = Math.max(0, Math.min(1, (window.innerHeight - box.top) / (window.innerHeight + box.height * 0.5)));
+        img.style.transform = 'scale(' + (1.22 - p * 0.22).toFixed(4) + ')';
+      });
+    }
+  }
+
+  if (scrubWords.length || zoomFrames.length) {
+    var scrubTicking = false;
+    window.addEventListener('scroll', function () {
+      if (!scrubTicking) {
+        window.requestAnimationFrame(function () { onScrub(); scrubTicking = false; });
+        scrubTicking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', onScrub);
+    onScrub();
+  }
+
   /* Mobile menu */
   var toggle = document.querySelector('.menu-toggle');
   if (toggle) {
