@@ -179,6 +179,62 @@
     window.requestAnimationFrame(frame);
   }
 
+  /* Smooth, weighted scrolling with the mouse wheel (desktop only) */
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    root.classList.add('smooth-scroll');
+    var sTarget = window.scrollY, sCurrent = window.scrollY, sRunning = false;
+    var maxScroll = function () { return document.documentElement.scrollHeight - window.innerHeight; };
+    var sLoop = function () {
+      sCurrent += (sTarget - sCurrent) * 0.1;
+      if (Math.abs(sTarget - sCurrent) < 0.5) {
+        sCurrent = sTarget;
+        sRunning = false;
+      }
+      window.scrollTo(0, sCurrent);
+      if (sRunning) {
+        window.requestAnimationFrame(sLoop);
+      }
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.body.classList.contains('menu-open') || e.target.closest('textarea, select, .reel')) {
+        return;
+      }
+      e.preventDefault();
+      if (!sRunning) {
+        sCurrent = window.scrollY;
+        sTarget = window.scrollY;
+      }
+      sTarget = Math.max(0, Math.min(maxScroll(), sTarget + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
+      if (!sRunning) {
+        sRunning = true;
+        window.requestAnimationFrame(sLoop);
+      }
+    }, { passive: false });
+  }
+
+  /* Headings rise word by word as they enter */
+  document.querySelectorAll('.h-section, .phero__title, .reel__head h2, .corridor__text h2, .hscroll__head h2, .approach__text h2, .finale__title span, .pause__by, .spot__txt h2').forEach(function (el) {
+    if (reduceMotion || el.classList.contains('scrub') || el.querySelector('.split-word')) {
+      return;
+    }
+    var html = el.innerHTML.trim();
+    if (/<(?!\/?(em|br)\b)[a-z]/i.test(html)) {
+      return;
+    }
+    var i = 0;
+    el.innerHTML = html.replace(/(<br\s*\/?>)|(<em>|<\/em>)|([^\s<]+)/g, function (m, br, em, word) {
+      if (br || em) {
+        return m;
+      }
+      var d = (0.04 * i++).toFixed(2);
+      return '<span class="split-word"><span style="transition-delay:' + d + 's">' + word + '</span></span>';
+    });
+    el.classList.add('split-on');
+    if (!el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+    }
+  });
+
   /* Scroll reveal */
   var revealItems = document.querySelectorAll('.reveal, .reveal-img, [data-to]');
   if ('IntersectionObserver' in window) {
@@ -563,6 +619,157 @@
       }
       window.requestAnimationFrame(loop);
     })(t0);
+  });
+
+  /* Kinetic type: each line slides sideways at its own speed */
+  var kLines = document.querySelectorAll('[data-kinetic]');
+  if (kLines.length && !reduceMotion) {
+    var kSection = kLines[0].closest('.kinetic');
+    var moveK = function () {
+      var box = kSection.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) {
+        return;
+      }
+      var p = (window.innerHeight - box.top) / (window.innerHeight + box.height) - 0.5;
+      kLines.forEach(function (line) {
+        var speed = parseFloat(line.getAttribute('data-kinetic'));
+        line.style.transform = 'translate3d(' + (p * speed * window.innerWidth).toFixed(1) + 'px,0,0)';
+      });
+    };
+    window.addEventListener('scroll', function () { window.requestAnimationFrame(moveK); }, { passive: true });
+    moveK();
+  }
+
+  /* Interactive dotted globe: Riyadh, Muscat, Singapore and portfolio cities */
+  document.querySelectorAll('[data-globe]').forEach(function (wrap) {
+    var canvas = wrap.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var size = 0;
+    var resize = function () {
+      size = wrap.clientWidth;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    var toVec = function (lat, lon) {
+      var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+      return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+    };
+    var dots = [];
+    var N = 1400, golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
+      dots.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+    var cities = [
+      { n: 'Riyadh', lat: 24.7, lon: 46.7, office: true },
+      { n: 'Muscat', lat: 23.6, lon: 58.4, office: true },
+      { n: 'Singapore', lat: 1.35, lon: 103.8, office: true },
+      { n: 'Jeddah', lat: 21.5, lon: 39.2 }, { n: 'Dammam', lat: 26.4, lon: 50.1 },
+      { n: 'Dubai', lat: 25.2, lon: 55.3 }, { n: 'Sohar', lat: 24.3, lon: 56.7 },
+      { n: 'Kuala Lumpur', lat: 3.1, lon: 101.7 }
+    ];
+    cities.forEach(function (c) { c.v = toVec(c.lat, c.lon); });
+    var routes = [[0, 2], [1, 7], [0, 1], [0, 3], [0, 4], [5, 2]];
+    var arcPts = routes.map(function (rt) {
+      var a = cities[rt[0]].v, b = cities[rt[1]].v, pts = [];
+      var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      var om = Math.acos(Math.max(-1, Math.min(1, dot)));
+      for (var k = 0; k <= 48; k++) {
+        var t = k / 48, s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om);
+        var lift = 1 + 0.32 * om * Math.sin(Math.PI * t) / 1.2;
+        pts.push([(a[0] * s1 + b[0] * s2) * lift, (a[1] * s1 + b[1] * s2) * lift, (a[2] * s1 + b[2] * s2) * lift]);
+      }
+      return pts;
+    });
+
+    var rotY = -75 * Math.PI / 180, tilt = 0.32, vel = 0;
+    var dragging = false, lastX = 0, lastMove = 0;
+    wrap.addEventListener('pointerdown', function (e) {
+      dragging = true; lastX = e.clientX; vel = 0;
+      wrap.classList.add('is-dragging');
+      wrap.setPointerCapture(e.pointerId);
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!dragging) { return; }
+      var dx = e.clientX - lastX;
+      lastX = e.clientX;
+      rotY += dx * 0.006;
+      vel = dx * 0.006;
+      lastMove = performance.now();
+    });
+    var endDrag = function () { dragging = false; wrap.classList.remove('is-dragging'); };
+    wrap.addEventListener('pointerup', endDrag);
+    wrap.addEventListener('pointercancel', endDrag);
+
+    var project = function (v, R, c) {
+      var x = v[0] * Math.cos(rotY) + v[2] * Math.sin(rotY);
+      var z = -v[0] * Math.sin(rotY) + v[2] * Math.cos(rotY);
+      var y = v[1] * Math.cos(tilt) - z * Math.sin(tilt);
+      var z2 = v[1] * Math.sin(tilt) + z * Math.cos(tilt);
+      return [c + x * R, c - y * R, z2];
+    };
+
+    var visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(wrap);
+    }
+
+    var draw = function (now) {
+      if (visible && size) {
+        if (!dragging) {
+          vel *= 0.95;
+          rotY += vel + (reduceMotion || now - lastMove < 2500 ? 0 : 0.0016);
+        }
+        var W = size * dpr, c = W / 2, R = W * 0.42;
+        ctx.clearRect(0, 0, W, W);
+        var g = ctx.createRadialGradient(c - R * 0.3, c - R * 0.35, R * 0.1, c, c, R);
+        g.addColorStop(0, '#1b2a44'); g.addColorStop(0.65, '#0d1626'); g.addColorStop(1, '#070b13');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(209,176,122,.35)'; ctx.lineWidth = 1 * dpr; ctx.stroke();
+
+        dots.forEach(function (d) {
+          var p = project(d, R, c);
+          if (p[2] < 0) { return; }
+          ctx.fillStyle = 'rgba(190,205,225,' + (0.12 + p[2] * 0.4).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(p[0], p[1], (0.6 + p[2] * 0.9) * dpr, 0, Math.PI * 2); ctx.fill();
+        });
+
+        var phase = (now / 1400) % 1;
+        arcPts.forEach(function (pts, idx) {
+          ctx.lineWidth = (idx < 2 ? 2 : 1.3) * dpr;
+          for (var k = 1; k < pts.length; k++) {
+            var p1 = project(pts[k - 1], R, c), p2 = project(pts[k], R, c);
+            if (p1[2] < -0.05 || p2[2] < -0.05) { continue; }
+            var t = k / pts.length;
+            var glow = Math.max(0, 1 - Math.abs(((t - phase + 1) % 1) - 0.5) * 6);
+            ctx.strokeStyle = 'rgba(232,206,152,' + (0.35 + glow * 0.65).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+          }
+        });
+
+        cities.forEach(function (ct) {
+          var p = project(ct.v, R, c);
+          if (p[2] < 0) { return; }
+          var pulse = 1 + 0.25 * Math.sin(now / 400 + ct.lat);
+          ctx.fillStyle = 'rgba(209,176,122,' + (ct.office ? 0.25 : 0.15) + ')';
+          ctx.beginPath(); ctx.arc(p[0], p[1], (ct.office ? 14 : 7) * pulse * dpr, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = ct.office ? '#fff' : '#d1b07a';
+          ctx.beginPath(); ctx.arc(p[0], p[1], (ct.office ? 4.5 : 2.6) * dpr, 0, Math.PI * 2); ctx.fill();
+          if (ct.office) {
+            ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, p[2] * 1.6).toFixed(2) + ')';
+            ctx.font = (14 * dpr) + 'px "HarmonyOS Sans", sans-serif';
+            ctx.fillText(ct.n, p[0] + 12 * dpr, p[1] - 10 * dpr);
+          }
+        });
+      }
+      window.requestAnimationFrame(draw);
+    };
+    window.requestAnimationFrame(draw);
   });
 
   /* Footer year */
