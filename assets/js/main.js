@@ -518,6 +518,53 @@
     toggleFloat();
   }
 
+  /* Cursor spotlight: the light follows the pointer, and drifts on its own on touch screens */
+  document.querySelectorAll('.spot').forEach(function (spot) {
+    if (reduceMotion) {
+      return;
+    }
+    var tx = spot.clientWidth * 0.38, ty = spot.clientHeight * 0.52;
+    var cx = tx, cy = ty;
+    var pointerInside = false;
+    var t0 = performance.now();
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    spot.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') {
+        return;
+      }
+      var box = spot.getBoundingClientRect();
+      tx = e.clientX - box.left;
+      ty = e.clientY - box.top;
+      pointerInside = true;
+      spot.classList.add('is-active');
+    });
+    spot.addEventListener('pointerleave', function () { pointerInside = false; });
+    spot.addEventListener('mouseenter', function () {
+      document.querySelectorAll('.cursor, .cursor-dot').forEach(function (c) { c.classList.add('is-spot'); });
+    });
+    spot.addEventListener('mouseleave', function () {
+      document.querySelectorAll('.cursor, .cursor-dot').forEach(function (c) { c.classList.remove('is-spot'); });
+    });
+
+    (function loop(now) {
+      var box = spot.getBoundingClientRect();
+      if (box.bottom > 0 && box.top < window.innerHeight) {
+        if (!pointerInside) {
+          var t = (now - t0) / 1000;
+          var w = spot.clientWidth, h = spot.clientHeight;
+          tx = w * (fine ? 0.38 : 0.5) + Math.sin(t * 0.45) * w * (fine ? 0.12 : 0.25);
+          ty = h * 0.45 + Math.cos(t * 0.6) * h * 0.12;
+        }
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        spot.style.setProperty('--x', cx.toFixed(1) + 'px');
+        spot.style.setProperty('--y', cy.toFixed(1) + 'px');
+      }
+      window.requestAnimationFrame(loop);
+    })(t0);
+  });
+
   /* Footer year */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();

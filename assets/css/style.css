@@ -1196,3 +1196,38 @@ body { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .phero__img { animation: none; transform: none; }
 }
+
+/* ---------- Cursor spotlight ---------- */
+
+.spot { --x: 38%; --y: 52%; --r: 240px; position: relative; height: 100vh; min-height: 680px; max-height: 960px; overflow: hidden; background: #05080f; cursor: none; }
+.spot__base, .spot__lit { position: absolute; inset: 0; background: url("../img/kingdom-dusk.jpg") center / cover no-repeat; }
+.spot__base { filter: grayscale(1) brightness(.17); }
+.spot__lit { -webkit-mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 52%, transparent 100%); mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 52%, transparent 100%); }
+.spot__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; border: 1px solid rgba(209, 176, 122, .5); pointer-events: none; }
+.spot__hint { position: absolute; left: var(--x); top: var(--y); transform: translate(calc(var(--r) * .55), calc(var(--r) * -.9)); z-index: 3; padding: 10px 14px; border-radius: 10px; background: rgba(12, 19, 32, .6); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font-size: 13px; white-space: nowrap; transition: opacity .6s; pointer-events: none; }
+.spot.is-active .spot__hint { opacity: 0; }
+.spot__txt { position: absolute; left: 0; right: 0; bottom: 110px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; text-align: left; pointer-events: none; }
+.spot__txt > * { width: min(620px, 100%); }
+.spot__txt a { pointer-events: auto; width: auto; align-self: flex-end; margin-right: calc(min(620px, 100%) - 190px); }
+.spot__txt h2 { margin-top: 22px; font-family: var(--font-head); font-weight: 300; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.045em; color: #fff; }
+.spot__txt h2 em { font-style: normal; color: var(--accent); }
+.spot__txt p:not(.eyebrow) { margin-top: 22px; color: #a7afbd; font-size: 17px; }
+.spot__txt .link { margin-top: 26px; }
+.cursor.is-spot, .cursor-dot.is-spot { opacity: 0 !important; }
+
+@media (max-width: 900px) {
+  .spot { --r: 150px; height: 88vh; min-height: 620px; cursor: auto; }
+  .spot__hint { display: none; }
+  .spot__txt { bottom: 60px; align-items: flex-start; }
+  .spot__txt a { align-self: flex-start; margin-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot__base { filter: grayscale(.4) brightness(.45); }
+  .spot__lit, .spot__ring, .spot__hint { display: none; }
+}
+.spot__txt { left: auto; right: max(var(--side), calc((100vw - var(--wrap)) / 2)); width: min(620px, calc(100% - var(--side) * 2)); display: block; }
+.spot__txt > * { width: auto; }
+.spot__txt a { margin-right: 0; display: inline-flex; }
+@media (max-width: 900px) { .spot__txt { left: var(--side); right: var(--side); width: auto; } }
+.spot__txt h2, .spot__txt p, .spot__txt a { text-shadow: 0 2px 24px rgba(5, 8, 15, .85), 0 1px 3px rgba(5, 8, 15, .6); }
