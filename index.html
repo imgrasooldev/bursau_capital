@@ -59,19 +59,27 @@
       </div>
     </div>
   </div>
+  <div class="clocks" aria-label="Office hours">
+    <div class="wrap">
+      <div class="clock" data-tz="Asia/Riyadh"><b>--:--</b><span><i class="dot"></i>Riyadh<em class="status-text">Head office</em></span></div>
+      <div class="clock" data-tz="Asia/Muscat"><b>--:--</b><span><i class="dot"></i>Muscat<em class="status-text">Office</em></span></div>
+      <div class="clock" data-tz="Asia/Singapore" data-week="Mon,Tue,Wed,Thu,Fri"><b>--:--</b><span><i class="dot"></i>Singapore<em class="status-text">Office</em></span></div>
+      <div class="clock clock--scroll"><a href="#firm">Scroll to explore <i aria-hidden="true"></i></a></div>
+    </div>
+  </div>
 </section>
 
 <section class="facts" aria-label="Key figures">
   <div class="wrap grid">
-    <div class="fact reveal"><b>USD 3.1bn</b><span>Assets under management and advice¹</span></div>
-    <div class="fact reveal"><b>120+</b><span>Advisory mandates completed</span></div>
-    <div class="fact reveal"><b>3</b><span>Private funds raised since 2017</span></div>
-    <div class="fact reveal"><b>38</b><span>Investment professionals</span></div>
+    <div class="fact reveal"><b>USD <span data-to="3.1" data-dec="1">3.1</span>bn</b><span>Assets under management and advice¹</span></div>
+    <div class="fact reveal"><b><span data-to="120">120</span>+</b><span>Advisory mandates completed</span></div>
+    <div class="fact reveal"><b><span data-to="94">94</span>%</b><span>Client retention since 2017</span></div>
+    <div class="fact reveal"><b><span data-to="38">38</span></b><span>Investment professionals</span></div>
     <p class="footnote">¹ As at 30 September 2026. Includes uncalled fund commitments and assets under non-discretionary advice.</p>
   </div>
 </section>
 
-<section class="section intro">
+<section class="section intro" id="firm">
   <div class="wrap">
     <div class="grid">
       <p class="section-name">Firm</p>
@@ -82,7 +90,7 @@
       </div>
     </div>
     <div class="intro-split">
-      <div class="intro-split__img reveal-img"><img src="assets/img/advisory-sofa.jpg" alt="Two advisers reviewing a report by a window" loading="lazy"></div>
+      <div class="intro-split__img parallax reveal-img"><img src="assets/img/advisory-sofa.jpg" alt="Two advisers reviewing a report by a window" loading="lazy"></div>
       <p class="intro-split__cap reveal">Our Riyadh office in King Abdullah Financial District, home to 26 of our 38 professionals.</p>
     </div>
   </div>
@@ -92,37 +100,78 @@
   <div class="wrap">
     <div class="grid">
       <p class="section-name">Services</p>
-      <h2 class="h-section head reveal">What we do</h2>
-      <p class="lead reveal">Four connected businesses, each led by a partner, sharing one research team and one set of standards.</p>
+      <h2 class="h-section head reveal">Four businesses, one standard</h2>
+      <p class="lead reveal">Each led by a partner, sharing one research team and one investment committee.</p>
     </div>
-    <div class="services">
-      <a class="service reveal" href="services.html#funds">
-        <div class="service__img"><img src="assets/img/office-conf.jpg" alt="Investment committee room" loading="lazy"></div>
-        <p class="num">01</p><h3>Fund management</h3>
-        <p>Private equity funds investing in growth and mid-market companies across the Gulf and South-East Asia.</p>
-        <span class="link">Learn more <span aria-hidden="true">→</span></span>
+    <div class="svc-acc reveal">
+      <a class="svc is-active" href="services.html#funds">
+        <img src="assets/img/office-conf.jpg" alt="" loading="lazy">
+        <div class="svc__inner"><span class="svc__num">01</span>
+          <div><h3>Fund management</h3>
+          <div class="svc__more"><p>Private equity funds investing USD 25–75m in growth and mid-market companies across the Gulf and South-East Asia.</p><span class="link">Fund management <span aria-hidden="true">→</span></span></div></div>
+        </div>
       </a>
-      <a class="service reveal" href="services.html#advisory">
-        <div class="service__img"><img src="assets/img/advisory-meeting.jpg" alt="Advisers meeting with clients" loading="lazy"></div>
-        <p class="num">02</p><h3>Investment advisory</h3>
-        <p>Asset allocation, portfolio construction and manager selection for institutions and family offices.</p>
-        <span class="link">Learn more <span aria-hidden="true">→</span></span>
+      <a class="svc" href="services.html#advisory">
+        <img src="assets/img/advisory-meeting.jpg" alt="" loading="lazy">
+        <div class="svc__inner"><span class="svc__num">02</span>
+          <div><h3>Investment advisory</h3>
+          <div class="svc__more"><p>Asset allocation, portfolio construction and manager selection for institutions, family offices and private clients.</p><span class="link">Investment advisory <span aria-hidden="true">→</span></span></div></div>
+        </div>
       </a>
-      <a class="service reveal" href="services.html#corporate">
-        <div class="service__img"><img src="assets/img/signing.jpg" alt="Signing a transaction document" loading="lazy"></div>
-        <p class="num">03</p><h3>Corporate finance</h3>
-        <p>Capital raising, mergers and acquisitions, and valuations for founders and boards.</p>
-        <span class="link">Learn more <span aria-hidden="true">→</span></span>
+      <a class="svc" href="services.html#corporate">
+        <img src="assets/img/signing.jpg" alt="" loading="lazy">
+        <div class="svc__inner"><span class="svc__num">03</span>
+          <div><h3>Corporate finance</h3>
+          <div class="svc__more"><p>Capital raising, mergers and acquisitions, and valuations for founders, family businesses and boards.</p><span class="link">Corporate finance <span aria-hidden="true">→</span></span></div></div>
+        </div>
       </a>
-      <a class="service reveal" href="services.html#research">
-        <div class="service__img"><img src="assets/img/markets.jpg" alt="Market data on a trading screen" loading="lazy"></div>
-        <p class="num">04</p><h3>Research</h3>
-        <p>Independent research on Gulf and Asian markets, available to clients and published quarterly.</p>
-        <span class="link">Learn more <span aria-hidden="true">→</span></span>
+      <a class="svc" href="services.html#research">
+        <img src="assets/img/markets.jpg" alt="" loading="lazy">
+        <div class="svc__inner"><span class="svc__num">04</span>
+          <div><h3>Research</h3>
+          <div class="svc__more"><p>Independent research on Gulf and Asian equity, fixed income and private markets, published every quarter.</p><span class="link">Research <span aria-hidden="true">→</span></span></div></div>
+        </div>
       </a>
     </div>
   </div>
 </section>
+
+<section class="paper">
+  <div class="wrap section">
+    <div class="grid">
+      <p class="section-name">Why Bursau</p>
+      <h2 class="h-section head reveal">Three commitments we put in writing</h2>
+    </div>
+    <div class="principles">
+      <div class="principle reveal"><b><span data-to="0">0</span></b><h3>Independent</h3><p>Product commissions or retrocessions taken on advisory mandates. We are paid only by our clients, and every fee is disclosed up front.</p></div>
+      <div class="principle reveal"><b><span data-to="3">3</span>%</b><h3>Aligned</h3><p>Of every Bursau fund is committed by our partners personally. We invest our own money on the same terms as our investors.</p></div>
+      <div class="principle reveal"><b><span data-to="1">1</span></b><h3>Accountable</h3><p>Named partner for every client and every portfolio company, from the first meeting until the mandate or investment ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      <p class="section-name">Approach</p>
+      <h2 class="h-section head reveal">How an advisory mandate works</h2>
+      <p class="lead reveal">A clear process, agreed in writing before any recommendation is made.</p>
+    </div>
+    <div class="process reveal">
+      <div class="step"><div class="step__n">1</div><h3>Understand</h3><p>We learn your objectives, liabilities, liquidity needs and constraints, and review your current portfolio.</p><span class="when">Weeks 1–3</span></div>
+      <div class="step"><div class="step__n">2</div><h3>Design</h3><p>We propose a strategic allocation and an investment policy statement for your board or family council to approve.</p><span class="when">Weeks 4–6</span></div>
+      <div class="step"><div class="step__n">3</div><h3>Implement</h3><p>We select managers and investments, negotiate terms and coordinate with your custodian.</p><span class="when">Months 2–6</span></div>
+      <div class="step"><div class="step__n">4</div><h3>Review</h3><p>Monthly reporting and a quarterly review with your partner. We rebalance when markets or your needs change.</p><span class="when">Ongoing</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Fund management</span><span>Investment advisory</span><span>Corporate finance</span><span>Research</span><span>Riyadh</span><span>Muscat</span><span>Singapore</span><span>Since 2017</span>
+    <span>Fund management</span><span>Investment advisory</span><span>Corporate finance</span><span>Research</span><span>Riyadh</span><span>Muscat</span><span>Singapore</span><span>Since 2017</span>
+  </div>
+</div>
 
 <section class="paper">
   <div class="wrap section">
@@ -147,22 +196,6 @@
 </section>
 
 <section class="section">
-  <div class="wrap grid">
-    <div class="approach__img reveal-img"><img src="assets/img/advisory-table.jpg" alt="Advisory team reviewing documents" loading="lazy"></div>
-    <div class="approach__text reveal">
-      <h2 class="head">How we work with clients</h2>
-      <p>Every client has a named partner and a small, consistent team. We start with your objectives and constraints, not with a product, and we put our advice in writing.</p>
-      <dl class="def-list">
-        <div><dt>Independence</dt><dd>Fee-based advice with no retrocessions or product commissions</dd></div>
-        <div><dt>Governance</dt><dd>Investment committee review of every recommendation and fund investment</dd></div>
-        <div><dt>Reporting</dt><dd>Monthly portfolio reports and a quarterly review with your partner</dd></div>
-        <div><dt>Regulation</dt><dd>Licensed by the Capital Market Authority; audited annually</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight">
   <div class="wrap">
     <div class="grid">
       <p class="section-name">People</p>
@@ -185,36 +218,32 @@
       <h2 class="h-section head reveal">Research and news</h2>
       <p class="right-link"><a class="link" href="insights.html">All insights <span aria-hidden="true">→</span></a></p>
     </div>
-    <div class="insights">
+    <div class="insights insights--featured">
       <a class="insight reveal" href="insights.html">
         <div class="insight__img"><img src="assets/img/markets-2.jpg" alt="" loading="lazy"></div>
         <p class="meta"><span>Research</span><time datetime="2026-11-18">18 Nov 2026</time></p>
         <h3>Gulf equities outlook 2027: earnings, liquidity and index inclusion</h3>
+        <p>Why we expect Saudi and UAE earnings growth to outpace emerging markets next year, and where valuations still look stretched.</p>
       </a>
       <a class="insight reveal" href="insights.html">
         <div class="insight__img"><img src="assets/img/office-glass.jpg" alt="" loading="lazy"></div>
-        <p class="meta"><span>Fund</span><time datetime="2026-11-12">12 Nov 2026</time></p>
-        <h3>Bursau Growth Fund III holds first close at USD 480m</h3>
+        <div><p class="meta"><span>Fund</span><time datetime="2026-11-12">12 Nov 2026</time></p>
+        <h3>Bursau Growth Fund III holds first close at USD 480m</h3></div>
       </a>
       <a class="insight reveal" href="insights.html">
-        <div class="insight__img"><img src="assets/img/datacenter.jpg" alt="" loading="lazy"></div>
-        <p class="meta"><span>Portfolio</span><time datetime="2026-10-28">28 Oct 2026</time></p>
-        <h3>Cloudline opens second data centre in Dammam</h3>
+        <div class="insight__img"><img src="assets/img/singapore.jpg" alt="" loading="lazy"></div>
+        <div><p class="meta"><span>Research</span><time datetime="2026-10-09">09 Oct 2026</time></p>
+        <h3>Gulf capital in South-East Asia: the next decade of the corridor</h3></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="contact-block">
+<section class="cta-band">
+  <div class="cta-band__img parallax"><img src="assets/img/handshake.jpg" alt="" loading="lazy"></div>
   <div class="wrap grid">
-    <p class="section-name">Contact</p>
-    <h2 class="head reveal">Speak to an adviser</h2>
-    <div class="offices reveal">
-      <div><b>Riyadh (head office)</b>Level 18, Tower 2.07<br>King Abdullah Financial District</div>
-      <div><b>Muscat</b>Shatti Al Qurum<br>Way 2817, Building 14</div>
-      <div><b>Advisory enquiries</b><a href="mailto:advisory@example.com">advisory@example.com</a></div>
-      <div><b>Fund investors</b><a href="mailto:ir@example.com">ir@example.com</a><br><a href="tel:+966110000000">+966 11 000 0000</a></div>
-    </div>
+    <h2 class="head reveal">Start with a conversation, not a product</h2>
+    <div class="actions reveal"><a class="btn btn--solid" href="contact.html">Speak to an adviser</a><a class="btn" href="services.html">Explore our services</a></div>
   </div>
 </section>
 </main>

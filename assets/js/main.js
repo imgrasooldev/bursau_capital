@@ -1,6 +1,7 @@
 /**
- * Northbridge Capital — site behaviour.
- * Header state, mobile menu, scroll reveals and portfolio filter.
+ * Bursau Capital — site behaviour.
+ * Header state, mobile menu, scroll reveals, hero motion, live office
+ * clocks, count-up figures, services accordion and portfolio filter.
  */
 (function () {
   'use strict';
@@ -8,23 +9,72 @@
   var root = document.documentElement;
   root.classList.add('js');
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll progress bar */
+  var progress = document.createElement('div');
+  progress.className = 'progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+
   /* Header: solid after scrolling, hide on scroll down, show on scroll up */
   var header = document.querySelector('.site-header');
+  var heroImg = document.querySelector('.hero__img img, .page-hero__img img');
+  var parallaxImgs = document.querySelectorAll('.parallax img');
   var lastY = window.scrollY;
+  var ticking = false;
 
   function onScroll() {
     var y = window.scrollY;
-    if (!header) {
-      return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+
+    progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+
+    if (header) {
+      header.classList.toggle('is-solid', y > 40);
+      var goingDown = y > lastY && y > 400;
+      header.classList.toggle('is-hidden', goingDown && !document.body.classList.contains('menu-open'));
     }
-    header.classList.toggle('is-solid', y > 40);
-    var goingDown = y > lastY && y > 400;
-    header.classList.toggle('is-hidden', goingDown && !document.body.classList.contains('menu-open'));
+
+    if (!reduceMotion) {
+      if (heroImg && y > 0 && y < window.innerHeight * 1.2) {
+        heroImg.style.transform = 'translate3d(0,' + (y * 0.28) + 'px,0) scale(1)';
+      }
+      parallaxImgs.forEach(function (img) {
+        var box = img.parentElement.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) {
+          return;
+        }
+        var offset = (box.top + box.height / 2 - window.innerHeight / 2) * -0.08;
+        img.style.transform = 'translate3d(0,' + offset + 'px,0) scale(1.12)';
+      });
+    }
+
     lastY = y;
+    ticking = false;
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
   onScroll();
+
+  /* Hero headline: reveal word by word */
+  var heroTitle = document.querySelector('.hero h1');
+  if (heroTitle && !reduceMotion) {
+    var words = heroTitle.textContent.trim().split(/\s+/);
+    heroTitle.innerHTML = words.map(function (word, i) {
+      return '<span class="split-word"><span style="transition-delay:' + (0.15 + i * 0.06) + 's">' + word + '</span></span>';
+    }).join(' ');
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        heroTitle.classList.add('is-split');
+      });
+    });
+  }
 
   /* Mobile menu */
   var toggle = document.querySelector('.menu-toggle');
@@ -48,15 +98,45 @@
     });
   }
 
+  /* Count-up figures */
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute('data-to'));
+    var decimals = parseInt(el.getAttribute('data-dec') || '0', 10);
+    if (reduceMotion || isNaN(target)) {
+      return;
+    }
+    var start = null;
+    var duration = 1800;
+    function frame(ts) {
+      if (start === null) {
+        start = ts;
+      }
+      var t = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 4);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (t < 1) {
+        window.requestAnimationFrame(frame);
+      }
+    }
+    el.textContent = (0).toFixed(decimals);
+    window.requestAnimationFrame(frame);
+  }
+
   /* Scroll reveal */
-  var revealItems = document.querySelectorAll('.reveal, .reveal-img');
+  var revealItems = document.querySelectorAll('.reveal, .reveal-img, [data-to]');
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          observer.unobserve(entry.target);
+        if (!entry.isIntersecting) {
+          return;
         }
+        var el = entry.target;
+        if (el.hasAttribute('data-to')) {
+          countUp(el);
+        } else {
+          el.classList.add('is-in');
+        }
+        observer.unobserve(el);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
@@ -68,6 +148,57 @@
       item.classList.add('is-in');
     });
   }
+
+  /* Live office clocks */
+  var clocks = document.querySelectorAll('[data-tz]');
+  function updateClocks() {
+    var now = new Date();
+    clocks.forEach(function (clock) {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: clock.getAttribute('data-tz'),
+        hour: '2-digit',
+        minute: '2-digit',
+        weekday: 'short',
+        hour12: false
+      }).formatToParts(now);
+      var get = function (type) {
+        var part = parts.find(function (p) { return p.type === type; });
+        return part ? part.value : '';
+      };
+      var hour = parseInt(get('hour'), 10);
+      var workdays = (clock.getAttribute('data-week') || 'Sun,Mon,Tue,Wed,Thu').split(',');
+      var open = workdays.indexOf(get('weekday')) !== -1 && hour >= 9 && hour < 18;
+
+      var timeEl = clock.querySelector('b');
+      var dot = clock.querySelector('.dot');
+      var status = clock.querySelector('.status-text');
+      if (timeEl) {
+        timeEl.textContent = get('hour') + ':' + get('minute');
+      }
+      if (dot) {
+        dot.classList.toggle('is-open', open);
+      }
+      if (status) {
+        status.textContent = open ? 'Office open' : 'Office closed';
+      }
+    });
+  }
+  if (clocks.length) {
+    updateClocks();
+    window.setInterval(updateClocks, 20000);
+  }
+
+  /* Services accordion */
+  var panels = document.querySelectorAll('.svc');
+  function activate(panel) {
+    panels.forEach(function (p) {
+      p.classList.toggle('is-active', p === panel);
+    });
+  }
+  panels.forEach(function (panel) {
+    panel.addEventListener('mouseenter', function () { activate(panel); });
+    panel.addEventListener('focusin', function () { activate(panel); });
+  });
 
   /* Portfolio filter */
   var filterButtons = document.querySelectorAll('[data-filter]');
