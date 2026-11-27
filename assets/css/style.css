@@ -1,3 +1,8 @@
+/* HarmonyOS Sans (Huawei), used unmodified under the HarmonyOS Sans Fonts License Agreement — see assets/fonts/HarmonyOS_Sans_LICENSE.txt */
+@font-face { font-family: "HarmonyOS Sans"; src: url("../fonts/HarmonyOS_Sans_Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "HarmonyOS Sans"; src: url("../fonts/HarmonyOS_Sans_Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "HarmonyOS Sans"; src: url("../fonts/HarmonyOS_Sans_Bold.ttf") format("truetype"); font-weight: 600 700; font-style: normal; font-display: swap; }
+
 /* Northbridge Capital — main stylesheet */
 
 :root {
@@ -13,8 +18,8 @@
   --ink: #15191f;
   --ink-muted: #5c616a;
 
-  --font-head: "Baskerville Old Face", "Libre Baskerville", Baskerville, "Baskerville BT", Georgia, serif;
-  --font-body: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "HarmonyOS Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "HarmonyOS Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   --wrap: 1320px;
   --gutter: 24px;
@@ -697,3 +702,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .js .reveal-img::before { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--curtain); transform-origin: 50% 0; transition: transform 1.3s var(--ease); pointer-events: none; }
 .js .reveal-img.is-in::before { transform: scaleY(0); }
 @media (prefers-reduced-motion: reduce) { .js .reveal-img::before { display: none; } }
+
+/* Typography tuned for HarmonyOS Sans */
+.head, .hero h1, .page-hero h1, .h-section, .intro h2, .cta-band h2, .contact-block h2, .approach__text h2, .sector__text h2, .ct h2 { font-weight: 300; letter-spacing: -0.02em; }
+.hero h1 { letter-spacing: -0.03em; }
+.tile h3, .service h3, .svc h3, .step h3, .principle h3, .person h3, .insight h3, .news-item h3, .office-card h3, .client h3, .ptable td:first-child, .prose h2 { font-weight: 400; letter-spacing: -0.01em; }
+.fact b, .principle b, .clock b, .timeline b, .marquee span, .mobile-menu a.m-link { font-weight: 300; letter-spacing: -0.02em; }
+.wordmark { font-weight: 700; letter-spacing: -0.01em; }
+.wordmark span { font-weight: 300; }
+body { font-weight: 400; }
