@@ -53,25 +53,28 @@
 </div>
 
 <main id="main">
-<section class="page-hero page-hero--image">
-  <div class="page-hero__img"><img src="assets/img/handshake.jpg" alt="Advisers meeting a client"></div>
-  <div class="wrap grid">
-    <p class="crumb">Contact</p>
-    <h1 class="head reveal">Speak to an adviser</h1>
-    <p class="lede reveal">For advisory mandates, fund investments, corporate finance or media, please use the contacts below or send us a message.</p>
+<section class="phero">
+  <div class="phero__img"><img src="assets/img/handshake.jpg" alt="Advisers meeting a client" fetchpriority="high"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap phero__body">
+    <p class="eyebrow reveal"><span>—</span>Contact</p>
+    <h1 class="phero__title reveal">Speak to an adviser</h1>
+    <div class="phero__row">
+      <p class="phero__lede reveal">For advisory mandates, fund investments, corporate finance or media, use the contacts below or send us a message. We reply within two working days.</p>
+      
+    </div>
   </div>
+  <a class="phero__scroll" href="#start" aria-label="Scroll to content"><i></i></a>
 </section>
 
-<section class="section">
+<section class="section" id="start">
   <div class="wrap">
-    <div class="grid">
-      <p class="section-name">Offices</p>
-      <h2 class="h-section head reveal">Three offices</h2>
-    </div>
+    <p class="eyebrow reveal"><span>01</span>Offices</p>
+    <h2 class="head reveal" style="margin-top:22px;font-size:clamp(30px,3.4vw,50px)">Three offices, one team</h2>
     <div class="office-cards">
-      <div class="office-card reveal"><div class="office-card__img"><img src="assets/img/riyadh-night.jpg" alt="Riyadh at night" loading="lazy"></div><h3>Riyadh</h3><p>Head office<br>Level 18, Tower 2.07<br>King Abdullah Financial District<br>Riyadh, Kingdom of Saudi Arabia</p></div>
-      <div class="office-card reveal"><div class="office-card__img"><img src="assets/img/muscat.jpg" alt="Muscat waterfront at dusk" loading="lazy"></div><h3>Muscat</h3><p>Shatti Al Qurum<br>Way 2817, Building 14<br>Muscat, Sultanate of Oman</p></div>
-      <div class="office-card reveal"><div class="office-card__img"><img src="assets/img/singapore.jpg" alt="Marina Bay, Singapore" loading="lazy"></div><h3>Singapore</h3><p>Marina Bay Financial Centre<br>Tower 3, Level 21<br>Singapore</p></div>
+      <div class="office-card office-card--live reveal" data-tz="Asia/Riyadh"><div class="office-card__img"><img src="assets/img/riyadh-night.jpg" alt="Riyadh" loading="lazy"><span class="office-card__time"><i class="dot"></i><b>--:--</b><em class="status-text">Office</em></span></div><h3>Riyadh</h3><p>Head office<br>Level 18, Tower 2.07<br>King Abdullah Financial District<br>Riyadh, Kingdom of Saudi Arabia</p></div>
+      <div class="office-card office-card--live reveal" data-tz="Asia/Muscat"><div class="office-card__img"><img src="assets/img/muscat.jpg" alt="Muscat" loading="lazy"><span class="office-card__time"><i class="dot"></i><b>--:--</b><em class="status-text">Office</em></span></div><h3>Muscat</h3><p>Shatti Al Qurum<br>Way 2817, Building 14<br>Muscat, Sultanate of Oman</p></div>
+      <div class="office-card office-card--live reveal" data-tz="Asia/Singapore" data-week="Mon,Tue,Wed,Thu,Fri"><div class="office-card__img"><img src="assets/img/singapore.jpg" alt="Singapore" loading="lazy"><span class="office-card__time"><i class="dot"></i><b>--:--</b><em class="status-text">Office</em></span></div><h3>Singapore</h3><p>Marina Bay Financial Centre<br>Tower 3, Level 21<br>Singapore</p></div>
     </div>
   </div>
 </section>
@@ -89,7 +92,7 @@
   </div>
 </section>
 
-<section class="section" style="border-top:1px solid var(--line)">
+<section class="section contact-form-sec">
   <div class="wrap grid">
     <p class="section-name">Message</p>
     <h2 class="h-section head reveal">Send us a message</h2>
@@ -102,6 +105,52 @@
       <p class="form-note">We reply within two working days. Please do not send confidential information through this form. Fund information is available to qualified investors only.</p>
       <div><button class="btn btn--solid" type="submit">Send message</button></div>
     </form>
+  </div>
+</section>
+
+<section class="corridor">
+  <div class="wrap corridor__grid">
+    <div class="corridor__text">
+      <p class="eyebrow reveal"><span>02</span>Where we work</p>
+      <h2 class="head reveal">One corridor, from the Gulf to South-East Asia</h2>
+      <p class="corridor__lead reveal">Three offices and fifteen portfolio companies across seven cities. Capital, people and trade move along this corridor every day, and so do we.</p>
+      <ul class="corridor__list reveal">
+        <li><b>3</b><span>Offices</span></li>
+        <li><b>7</b><span>Cities with portfolio companies</span></li>
+        <li><b>6,200 km</b><span>Riyadh to Singapore</span></li>
+      </ul>
+    </div>
+    <div class="corridor__map reveal" aria-hidden="true">
+      <svg viewBox="0 0 800 520" class="map">
+        <defs>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(231,233,237,.13)"/></pattern>
+          <radialGradient id="glow"><stop offset="0" stop-color="#cdb68e" stop-opacity=".55"/><stop offset="1" stop-color="#cdb68e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="800" height="520" fill="url(#dots)"/>
+        <g class="map__lat" stroke="rgba(231,233,237,.07)"><path d="M0 130H800M0 260H800M0 390H800"/><path d="M160 0V520M320 0V520M480 0V520M640 0V520"/></g>
+        <g class="map__break"><path d="M478 0V520M498 0V520" stroke="rgba(231,233,237,.12)" stroke-dasharray="3 6"/><text x="488" y="300" text-anchor="middle" transform="rotate(-90 488 300)">ARABIAN SEA · NOT TO SCALE</text></g>
+        <g class="map__arcs" fill="none" stroke="#cdb68e" stroke-width="1.6">
+          <path class="arc" d="M226 130 Q 256 95 286 104"/>
+          <path class="arc" d="M226 130 Q 160 132 94 178"/>
+          <path class="arc" d="M226 130 Q 302 86 377 122"/>
+          <path class="arc" d="M226 130 Q 314 87 402 136"/>
+          <path class="arc" d="M226 130 Q 329 86 432 146"/>
+          <path class="arc arc--long" d="M226 130 Q 466 145 705 480"/>
+          <path class="arc arc--long" d="M432 146 Q 534 180 636 454"/>
+        </g>
+        <g class="map__pins">
+          <g class="pin pin--hq" transform="translate(226 130)"><circle r="34" fill="url(#glow)"/><circle r="6"/><text x="-14" y="6" text-anchor="end">Riyadh</text></g>
+          <g class="pin" transform="translate(286 104)"><circle r="3.5"/><text x="0" y="-12" text-anchor="middle">Dammam</text></g>
+          <g class="pin" transform="translate(94 178)"><circle r="3.5"/><text x="-10" y="5" text-anchor="end">Jeddah</text></g>
+          <g class="pin" transform="translate(377 122)"><circle r="3.5"/><text x="0" y="-12" text-anchor="middle">Dubai</text></g>
+          <g class="pin" transform="translate(402 136)"><circle r="3.5"/><text x="0" y="20" text-anchor="middle">Sohar</text></g>
+          <g class="pin pin--office" transform="translate(432 146)"><circle r="22" fill="url(#glow)"/><circle r="5"/><text x="14" y="5" text-anchor="start">Muscat</text></g>
+          <g class="pin" transform="translate(636 454)"><circle r="3.5"/><text x="-12" y="5" text-anchor="end">Kuala Lumpur</text></g>
+          <g class="pin pin--office" transform="translate(705 480)"><circle r="22" fill="url(#glow)"/><circle r="5"/><text x="0" y="34" text-anchor="middle">Singapore</text></g>
+        </g>
+      </svg>
+      <p class="map__legend"><span><i class="lg-hq"></i>Office</span><span><i class="lg-co"></i>Portfolio company</span></p>
+    </div>
   </div>
 </section>
 </main>

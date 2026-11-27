@@ -53,22 +53,24 @@
 </div>
 
 <main id="main">
-<section class="page-hero page-hero--image">
-  <div class="page-hero__img"><img src="assets/img/markets-2.jpg" alt="Market data on a screen"></div>
-  <div class="wrap grid">
-    <p class="crumb">Insights</p>
-    <h1 class="head reveal">Research, news and announcements</h1>
-    <p class="lede reveal">Our views on Gulf and Asian markets, together with fund and firm news. For media enquiries, contact <a class="link" href="mailto:media@example.com">media@example.com</a>.</p>
+<section class="phero">
+  <div class="phero__img"><img src="assets/img/markets-2.jpg" alt="Market data on a screen" fetchpriority="high"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap phero__body">
+    <p class="eyebrow reveal"><span>—</span>Insights</p>
+    <h1 class="phero__title reveal">Research, news and announcements</h1>
+    <div class="phero__row">
+      <p class="phero__lede reveal">Our views on Gulf and Asian markets, together with fund and firm news. Media enquiries: media@example.com.</p>
+      
+    </div>
   </div>
+  <a class="phero__scroll" href="#start" aria-label="Scroll to content"><i></i></a>
 </section>
 
-<section class="section">
+<section class="section" id="start">
   <div class="wrap">
-    <div class="grid">
-      <p class="section-name">Featured</p>
-      <h2 class="h-section head reveal">Latest research</h2>
-    </div>
-    <div class="insights">
+    <p class="eyebrow reveal"><span>01</span>Latest research</p>
+    <div class="insights insights--featured">
       <a class="insight reveal" href="#">
         <div class="insight__img"><img src="assets/img/markets-2.jpg" alt="" loading="lazy"></div>
         <p class="meta"><span>Research</span><time datetime="2026-11-18">18 Nov 2026</time></p>
@@ -77,21 +79,26 @@
       </a>
       <a class="insight reveal" href="#">
         <div class="insight__img"><img src="assets/img/singapore.jpg" alt="" loading="lazy"></div>
-        <p class="meta"><span>Research</span><time datetime="2026-10-09">09 Oct 2026</time></p>
-        <h3>Gulf capital in South-East Asia: the next decade of the corridor</h3>
-        <p>Trade, infrastructure and private capital flows between the GCC and ASEAN, and what they mean for allocators.</p>
+        <div><p class="meta"><span>Research</span><time datetime="2026-10-09">09 Oct 2026</time></p><h3>Gulf capital in South-East Asia: the next decade of the corridor</h3></div>
       </a>
       <a class="insight reveal" href="#">
         <div class="insight__img"><img src="assets/img/advisory-meeting.jpg" alt="" loading="lazy"></div>
-        <p class="meta"><span>Viewpoint</span><time datetime="2026-08-21">21 Aug 2026</time></p>
-        <h3>Five questions family offices should ask before adding private credit</h3>
-        <p>Liquidity, manager alignment and the true cost of fees in a fast-growing asset class.</p>
+        <div><p class="meta"><span>Viewpoint</span><time datetime="2026-08-21">21 Aug 2026</time></p><h3>Five questions family offices should ask before adding private credit</h3></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="pause">
+  <div class="pause__img parallax"><img src="assets/img/singapore.jpg" alt="" loading="lazy"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap pause__inner">
+    <p class="pause__text scrub">Research that is independent of any product we sell.</p>
+    <p class="pause__by reveal">Published every quarter, written by our own analysts.</p>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap grid">
     <p class="section-name">News</p>
     <h2 class="h-section head reveal">Fund and firm news</h2>
@@ -101,18 +108,23 @@
       <li><a class="news-item" href="#"><time datetime="2026-09-03">03 Sep 2026</time><span class="cat">Firm</span><h3>Omar Al-Saleh promoted to Partner, Corporate Finance</h3><span class="arr" aria-hidden="true">→</span></a></li>
       <li><a class="news-item" href="#"><time datetime="2026-06-15">15 Jun 2026</time><span class="cat">Report</span><h3>2025 Responsible Investment Report published</h3><span class="arr" aria-hidden="true">→</span></a></li>
       <li><a class="news-item" href="#"><time datetime="2026-04-02">02 Apr 2026</time><span class="cat">Portfolio</span><h3>Helio Works signs 600 MW supply agreement</h3><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a class="news-item" href="#"><time datetime="2026-02-17">17 Feb 2026</time><span class="cat">Advisory</span><h3>Bursau Capital appointed adviser to a regional pension fund’s USD 600m private markets programme</h3><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="news-item" href="#"><time datetime="2026-02-17">17 Feb 2026</time><span class="cat">Advisory</span><h3>Appointed adviser to a regional pension fund’s USD 600m private markets programme</h3><span class="arr" aria-hidden="true">→</span></a></li>
       <li><a class="news-item" href="#"><time datetime="2025-11-20">20 Nov 2025</time><span class="cat">Investment</span><h3>Growth Fund III invests in Crossway, a cross-border supply chain platform</h3><span class="arr" aria-hidden="true">→</span></a></li>
       <li><a class="news-item" href="#"><time datetime="2024-12-10">10 Dec 2024</time><span class="cat">Exit</span><h3>Sale of Pureform to an international packaging group</h3><span class="arr" aria-hidden="true">→</span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="cta-band">
-  <div class="cta-band__img parallax"><img src="assets/img/conference.jpg" alt="" loading="lazy"></div>
-  <div class="wrap grid">
-    <h2 class="head reveal">Receive our quarterly outlook</h2>
-    <div class="actions reveal"><a class="btn btn--solid" href="mailto:research@example.com?subject=Subscribe%20to%20quarterly%20outlook">Subscribe by email</a></div>
+<section class="finale">
+  <div class="finale__bg"><img src="assets/img/conference.jpg" alt="" loading="lazy"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap finale__inner">
+    <p class="eyebrow reveal"><span>—</span>Quarterly outlook</p>
+    <h2 class="finale__title reveal"><span>Read us</span><span>quarterly.</span></h2>
+    <div class="finale__row reveal">
+      <p>Our view on Gulf and Asian markets, four times a year. For professional and institutional investors.</p>
+      <div class="finale__actions"><a class="btn btn--solid" href="mailto:research@example.com?subject=Subscribe%20to%20quarterly%20outlook">Subscribe by email</a></div>
+    </div>
   </div>
 </section>
 </main>

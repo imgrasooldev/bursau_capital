@@ -19,7 +19,7 @@
 
   /* Header: solid after scrolling, hide on scroll down, show on scroll up */
   var header = document.querySelector('.site-header');
-  var heroImg = document.querySelector('.page-hero__img img');
+  var heroImg = document.querySelector('.phero__img img, .page-hero__img img');
   var parallaxImgs = document.querySelectorAll('.parallax img');
   var lastY = window.scrollY;
   var ticking = false;

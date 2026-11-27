@@ -53,80 +53,150 @@
 </div>
 
 <main id="main">
-<section class="page-hero page-hero--image">
-  <div class="page-hero__img"><img src="assets/img/port.jpg" alt="Container port at sunset"></div>
-  <div class="wrap grid">
-    <p class="crumb">Portfolio</p>
-    <h1 class="head reveal">Companies our funds have backed</h1>
-    <p class="lede reveal">A selection of current and realised investments made by Bursau Fund I, Fund II and Growth Fund III.</p>
+<section class="phero">
+  <div class="phero__img"><img src="assets/img/port.jpg" alt="Container port at sunset" fetchpriority="high"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap phero__body">
+    <p class="eyebrow reveal"><span>—</span>Portfolio</p>
+    <h1 class="phero__title reveal">Companies our funds have backed</h1>
+    <div class="phero__row">
+      <p class="phero__lede reveal">Fifteen investments by Bursau Fund I, Fund II and Growth Fund III, across digital infrastructure, advanced manufacturing and technology-enabled services.</p>
+      
+    </div>
   </div>
+  <a class="phero__scroll" href="#start" aria-label="Scroll to content"><i></i></a>
 </section>
 
-<section class="paper">
-  <div class="wrap section">
-    <div class="grid">
-      <p class="section-name">All investments</p>
-      <h2 class="h-section head">Portfolio</h2>
-      <div class="filters" role="group" aria-label="Filter by sector">
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="reel__head">
+      <div><p class="eyebrow reveal"><span>01</span>All investments</p><h2 class="head reveal" style="margin-top:22px;font-size:clamp(30px,3.4vw,50px)">The portfolio</h2></div>
+      <div class="filters filters--dark" role="group" aria-label="Filter by sector">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="infrastructure" aria-pressed="false">Infrastructure</button>
         <button type="button" data-filter="manufacturing" aria-pressed="false">Manufacturing</button>
         <button type="button" data-filter="services" aria-pressed="false">Services</button>
       </div>
     </div>
-    <div class="table-wrap">
-      <table class="ptable">
-        <thead><tr><th>Company</th><th>Sector</th><th>Headquarters</th><th>Invested</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr data-sector="infrastructure"><td>Cloudline</td><td>Cloud computing</td><td>Riyadh</td><td>2019</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="infrastructure"><td>Shieldnet</td><td>Cybersecurity</td><td>Riyadh</td><td>2022</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="infrastructure"><td>Gulf Fibre</td><td>Fibre networks</td><td>Jeddah</td><td>2023</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="infrastructure"><td>Datavault</td><td>Data centres</td><td>Muscat</td><td>2024</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="manufacturing"><td>Helio Works</td><td>Solar module manufacturing</td><td>Sohar</td><td>2021</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="manufacturing"><td>MedAxis</td><td>Medical devices</td><td>Singapore</td><td>2022</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="manufacturing"><td>Voltaro</td><td>Power electronics</td><td>Dammam</td><td>2023</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="manufacturing"><td>Arcmotive</td><td>Automotive components</td><td>Riyadh</td><td>2025</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="manufacturing"><td>Pureform</td><td>Packaging</td><td>Jeddah</td><td>2019</td><td><span class="status status--realised">Realised 2024</span></td></tr>
-          <tr data-sector="services"><td>Swift Cargo</td><td>Express logistics</td><td>Dubai</td><td>2018</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="services"><td>Stackbot</td><td>Warehouse automation</td><td>Singapore</td><td>2024</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="services"><td>Brewly</td><td>Coffee marketplace</td><td>Riyadh</td><td>2022</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="services"><td>Kindly</td><td>Mother and baby brand</td><td>Riyadh</td><td>2023</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="services"><td>Crossway</td><td>Cross-border supply chain</td><td>Kuala Lumpur</td><td>2025</td><td><span class="status">Current</span></td></tr>
-          <tr data-sector="services"><td>Tradepoint</td><td>Online brokerage</td><td>Riyadh</td><td>2020</td><td><span class="status status--realised">Realised 2023</span></td></tr>
-        </tbody>
-      </table>
+    <div class="pgrid">
+      <article class="pcard pcard--grid" data-sector="infrastructure"><div class="pcard__img"><img src="assets/img/datacenter.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Cloud computing · Riyadh</span><h3>Cloudline</h3><p class="pcard__meta"><span>Invested 2019</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="infrastructure"><div class="pcard__img"><img src="assets/img/office-glass.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Cybersecurity · Riyadh</span><h3>Shieldnet</h3><p class="pcard__meta"><span>Invested 2022</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="infrastructure"><div class="pcard__img"><img src="assets/img/riyadh-night.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Fibre networks · Jeddah</span><h3>Gulf Fibre</h3><p class="pcard__meta"><span>Invested 2023</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="infrastructure"><div class="pcard__img"><img src="assets/img/muscat.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Data centres · Muscat</span><h3>Datavault</h3><p class="pcard__meta"><span>Invested 2024</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="manufacturing"><div class="pcard__img"><img src="assets/img/solar.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Solar modules · Sohar</span><h3>Helio Works</h3><p class="pcard__meta"><span>Invested 2021</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="manufacturing"><div class="pcard__img"><img src="assets/img/office-conf.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Medical devices · Singapore</span><h3>MedAxis</h3><p class="pcard__meta"><span>Invested 2022</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="manufacturing"><div class="pcard__img"><img src="assets/img/markets.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Power electronics · Dammam</span><h3>Voltaro</h3><p class="pcard__meta"><span>Invested 2023</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="manufacturing"><div class="pcard__img"><img src="assets/img/kingdom-dusk.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Automotive components · Riyadh</span><h3>Arcmotive</h3><p class="pcard__meta"><span>Invested 2025</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="manufacturing"><div class="pcard__img"><img src="assets/img/port.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Packaging · Jeddah</span><h3>Pureform</h3><p class="pcard__meta"><span>Invested 2019</span><span class="status status--realised">Realised 2024</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="services"><div class="pcard__img"><img src="assets/img/port.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Express logistics · Dubai</span><h3>Swift Cargo</h3><p class="pcard__meta"><span>Invested 2018</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="services"><div class="pcard__img"><img src="assets/img/datacenter.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Warehouse automation · Singapore</span><h3>Stackbot</h3><p class="pcard__meta"><span>Invested 2024</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="services"><div class="pcard__img"><img src="assets/img/advisory-sofa.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Coffee marketplace · Riyadh</span><h3>Brewly</h3><p class="pcard__meta"><span>Invested 2022</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="services"><div class="pcard__img"><img src="assets/img/advisory-meeting.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Mother and baby brand · Riyadh</span><h3>Kindly</h3><p class="pcard__meta"><span>Invested 2023</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="services"><div class="pcard__img"><img src="assets/img/singapore.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Cross-border supply chain · Kuala Lumpur</span><h3>Crossway</h3><p class="pcard__meta"><span>Invested 2025</span><span class="status">Current</span></p></div></article>
+      <article class="pcard pcard--grid" data-sector="services"><div class="pcard__img"><img src="assets/img/markets-2.jpg" alt="" loading="lazy"></div><div class="pcard__body"><span class="pcard__tag">Online brokerage · Riyadh</span><h3>Tradepoint</h3><p class="pcard__meta"><span>Invested 2020</span><span class="status status--realised">Realised 2023</span></p></div></article>
     </div>
-    <div class="table-foot"><span data-count>Showing 15 of 15</span><span>Selected list. Some investments are not disclosed.</span></div>
+    <p class="table-foot muted"><span data-count>Showing 15 of 15</span><span>Selected list. Some investments are not disclosed.</span></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap grid">
-    <div class="approach__img parallax reveal-img"><img src="assets/img/datacenter.jpg" alt="Data centre cabling" loading="lazy"></div>
-    <div class="approach__text reveal">
-      <h2 class="head">Case study: Cloudline</h2>
-      <p>Bursau Fund I invested in Cloudline in 2019, when it ran a single facility in Riyadh. Since then the company has added a second data centre in Dammam, tripled its enterprise customer base and hired more than 200 Saudi engineers.</p>
-      <dl class="def-list">
-        <div><dt>Invested</dt><dd>2019, Fund I</dd></div>
-        <div><dt>Role</dt><dd>Majority owner, two board seats</dd></div>
-        <div><dt>Since investment</dt><dd>Revenue up 4.1x; second facility opened 2026</dd></div>
-      </dl>
+<section class="statement statement--compact">
+  <div class="wrap">
+    <div class="statement__top">
+      <p class="eyebrow reveal"><span>02</span>Case study</p>
+      <p class="statement__aside reveal">Cloudline · Fund I · 2019</p>
+    </div>
+    <h2 class="statement__text scrub">Cloudline ran one facility in Riyadh when we invested. Today it runs two, and has tripled its customers.</h2>
+  </div>
+</section>
+
+<section class="statement__stage stage-solo">
+  <div class="wrap">
+    <div class="statement__frame zoom-scrub">
+      <img src="assets/img/datacenter.jpg" alt="Data centre cabling" loading="lazy">
+      <div class="statement__shade"></div>
+      <p class="statement__cap">Cloudline · Riyadh and Dammam</p>
+      <div class="glass-row"><div class="glass reveal"><b>4.1x</b><p>Revenue growth since our investment in 2019.</p></div><div class="glass reveal"><b>200+</b><p>Saudi engineers hired and trained.</p></div><div class="glass reveal"><b>2</b><p>Data centres, with Dammam opened in 2026.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="wrap grid">
-    <div class="approach__text approach__text--left reveal">
-      <h2 class="head">Case study: Helio Works</h2>
-      <p>Fund II backed Helio Works to build Oman’s first large-scale solar module plant in Sohar. The plant now supplies projects across the Gulf and signed a 600 MW supply agreement in 2026.</p>
-      <dl class="def-list">
-        <div><dt>Invested</dt><dd>2021, Fund II</dd></div>
-        <div><dt>Role</dt><dd>Significant minority, board seat</dd></div>
-        <div><dt>Since investment</dt><dd>Capacity increased from 0 to 1.2 GW a year</dd></div>
-      </dl>
+<section class="statement statement--compact">
+  <div class="wrap">
+    <div class="statement__top">
+      <p class="eyebrow reveal"><span>03</span>Case study</p>
+      <p class="statement__aside reveal">Helio Works · Fund II · 2021</p>
     </div>
-    <div class="approach__img approach__img--right parallax reveal-img"><img src="assets/img/solar.jpg" alt="Solar manufacturing site from the air" loading="lazy"></div>
+    <h2 class="statement__text scrub">Helio Works built Oman’s first large-scale solar module plant, and now supplies projects across the Gulf.</h2>
+  </div>
+</section>
+
+<section class="statement__stage stage-solo">
+  <div class="wrap">
+    <div class="statement__frame zoom-scrub">
+      <img src="assets/img/solar.jpg" alt="Solar manufacturing site from the air" loading="lazy">
+      <div class="statement__shade"></div>
+      <p class="statement__cap">Helio Works · Sohar, Oman</p>
+      <div class="glass-row"><div class="glass reveal"><b>1.2 GW</b><p>Annual module capacity, from zero in 2021.</p></div><div class="glass reveal"><b>600 MW</b><p>Supply agreement signed in April 2026.</p></div><div class="glass reveal"><b>70%</b><p>Omani workforce on the production floor.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="corridor">
+  <div class="wrap corridor__grid">
+    <div class="corridor__text">
+      <p class="eyebrow reveal"><span>04</span>Across borders</p>
+      <h2 class="head reveal">One corridor, from the Gulf to South-East Asia</h2>
+      <p class="corridor__lead reveal">Three offices and fifteen portfolio companies across seven cities. Capital, people and trade move along this corridor every day, and so do we.</p>
+      <ul class="corridor__list reveal">
+        <li><b>3</b><span>Offices</span></li>
+        <li><b>7</b><span>Cities with portfolio companies</span></li>
+        <li><b>6,200 km</b><span>Riyadh to Singapore</span></li>
+      </ul>
+    </div>
+    <div class="corridor__map reveal" aria-hidden="true">
+      <svg viewBox="0 0 800 520" class="map">
+        <defs>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(231,233,237,.13)"/></pattern>
+          <radialGradient id="glow"><stop offset="0" stop-color="#cdb68e" stop-opacity=".55"/><stop offset="1" stop-color="#cdb68e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="800" height="520" fill="url(#dots)"/>
+        <g class="map__lat" stroke="rgba(231,233,237,.07)"><path d="M0 130H800M0 260H800M0 390H800"/><path d="M160 0V520M320 0V520M480 0V520M640 0V520"/></g>
+        <g class="map__break"><path d="M478 0V520M498 0V520" stroke="rgba(231,233,237,.12)" stroke-dasharray="3 6"/><text x="488" y="300" text-anchor="middle" transform="rotate(-90 488 300)">ARABIAN SEA · NOT TO SCALE</text></g>
+        <g class="map__arcs" fill="none" stroke="#cdb68e" stroke-width="1.6">
+          <path class="arc" d="M226 130 Q 256 95 286 104"/>
+          <path class="arc" d="M226 130 Q 160 132 94 178"/>
+          <path class="arc" d="M226 130 Q 302 86 377 122"/>
+          <path class="arc" d="M226 130 Q 314 87 402 136"/>
+          <path class="arc" d="M226 130 Q 329 86 432 146"/>
+          <path class="arc arc--long" d="M226 130 Q 466 145 705 480"/>
+          <path class="arc arc--long" d="M432 146 Q 534 180 636 454"/>
+        </g>
+        <g class="map__pins">
+          <g class="pin pin--hq" transform="translate(226 130)"><circle r="34" fill="url(#glow)"/><circle r="6"/><text x="-14" y="6" text-anchor="end">Riyadh</text></g>
+          <g class="pin" transform="translate(286 104)"><circle r="3.5"/><text x="0" y="-12" text-anchor="middle">Dammam</text></g>
+          <g class="pin" transform="translate(94 178)"><circle r="3.5"/><text x="-10" y="5" text-anchor="end">Jeddah</text></g>
+          <g class="pin" transform="translate(377 122)"><circle r="3.5"/><text x="0" y="-12" text-anchor="middle">Dubai</text></g>
+          <g class="pin" transform="translate(402 136)"><circle r="3.5"/><text x="0" y="20" text-anchor="middle">Sohar</text></g>
+          <g class="pin pin--office" transform="translate(432 146)"><circle r="22" fill="url(#glow)"/><circle r="5"/><text x="14" y="5" text-anchor="start">Muscat</text></g>
+          <g class="pin" transform="translate(636 454)"><circle r="3.5"/><text x="-12" y="5" text-anchor="end">Kuala Lumpur</text></g>
+          <g class="pin pin--office" transform="translate(705 480)"><circle r="22" fill="url(#glow)"/><circle r="5"/><text x="0" y="34" text-anchor="middle">Singapore</text></g>
+        </g>
+      </svg>
+      <p class="map__legend"><span><i class="lg-hq"></i>Office</span><span><i class="lg-co"></i>Portfolio company</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="finale">
+  <div class="finale__bg"><img src="assets/img/port.jpg" alt="" loading="lazy"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap finale__inner">
+    <p class="eyebrow reveal"><span>—</span>Founders and boards</p>
+    <h2 class="finale__title reveal"><span>Building</span><span>something?</span></h2>
+    <div class="finale__row reveal">
+      <p>We invest USD 25–75m in companies with proven revenue and a clear path to regional scale.</p>
+      <div class="finale__actions"><a class="btn btn--solid" href="contact.html">Contact our deal team</a><a class="btn" href="services.html#funds">Fund management</a></div>
+    </div>
   </div>
 </section>
 </main>
