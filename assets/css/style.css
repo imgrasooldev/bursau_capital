@@ -941,3 +941,33 @@ body { font-weight: 400; }
 .cur .curtain { transform: none; transition: none; }
 .curtain.from-below { transition: none; transform: translateY(100%); }
 .curtain.is-closing { transform: none; transition: transform .75s cubic-bezier(.76, 0, .24, 1); }
+
+/* ---------- Logo: bursau capital + rising sun ---------- */
+
+.logo { display: inline-flex; align-items: baseline; font-family: var(--font-head); font-size: 26px; line-height: 1; letter-spacing: -0.025em; color: var(--text); white-space: nowrap; }
+.logo b { font-weight: 700; }
+.logo span { font-weight: 300; margin-left: 0; color: inherit; opacity: .92; }
+.logo__sun { width: .42em; height: .21em; margin-left: .1em; fill: var(--accent); overflow: hidden; }
+.logo__sun path { transform-origin: 50% 100%; transform: translateY(0); transition: transform .6s var(--ease); }
+.js .site-header .logo__sun path { animation: sunrise 1.4s .9s var(--ease) both; }
+.logo:hover .logo__sun path { transform: translateY(-2px) scale(1.08); }
+@keyframes sunrise { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.site-footer .logo { font-size: 30px; }
+.mobile-menu .logo { display: none; }
+
+/* Curtain logo */
+.curtain__logo { display: inline-flex; align-items: baseline; font-family: var(--font-head); font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.03em; color: var(--text); }
+.curtain__logo b { font-weight: 700; opacity: 0; animation: fade .7s .1s forwards; }
+.curtain__logo span { font-weight: 300; opacity: 0; animation: fade .7s .35s forwards; }
+.curtain__sun { width: .42em; height: .21em; margin-left: .1em; fill: var(--accent); overflow: hidden; }
+.curtain__sun path { transform: translateY(100%); animation: sunrise 1s .6s var(--ease) forwards; }
+.curtain__line { width: 260px; margin-top: 30px; }
+
+@media (max-width: 560px) {
+  .logo { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__sun path, .curtain__sun path { animation: none !important; transform: none; }
+  .curtain__logo b, .curtain__logo span { animation: none; opacity: 1; }
+}
