@@ -689,3 +689,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .clock em { font-style: normal; }
 .clock em::before { content: "\00b7"; margin: 0 6px; }
 @media (max-width: 560px) { .clock em { display: none; } }
+
+/* Image reveal: curtain overlay (element stays measurable, so lazy images load) */
+:root { --curtain: var(--navy); }
+.paper { --curtain: var(--paper); }
+.js .reveal-img { clip-path: none; position: relative; }
+.js .reveal-img::before { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--curtain); transform-origin: 50% 0; transition: transform 1.3s var(--ease); pointer-events: none; }
+.js .reveal-img.is-in::before { transform: scaleY(0); }
+@media (prefers-reduced-motion: reduce) { .js .reveal-img::before { display: none; } }
