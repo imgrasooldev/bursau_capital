@@ -362,6 +362,14 @@
             caption.classList.remove('is-swap');
           }, 600);
         }
+        var note = document.querySelector('[data-hero-note]');
+        if (note && next.getAttribute('data-note')) {
+          note.classList.add('is-swap');
+          window.setTimeout(function () {
+            note.querySelector('span').textContent = next.getAttribute('data-note');
+            note.classList.remove('is-swap');
+          }, 500);
+        }
       }, 6500);
     }
   }
@@ -388,7 +396,7 @@
       dot.classList.remove('is-on');
     });
     document.addEventListener('mouseover', function (e) {
-      var viewTarget = e.target.closest('.svc, .insight, .person, .office-card, .hstep__img');
+      var viewTarget = e.target.closest('.svc, .insight, .person, .office-card, .hstep__img, .pcard');
       var linkTarget = e.target.closest('a, button');
       ring.classList.toggle('is-view', !!viewTarget);
       ring.classList.toggle('is-link', !viewTarget && !!linkTarget);
@@ -434,6 +442,80 @@
     window.addEventListener('resize', function () { sizeH(); moveH(); });
     window.addEventListener('load', function () { sizeH(); moveH(); });
     window.addEventListener('scroll', function () { window.requestAnimationFrame(moveH); }, { passive: true });
+  }
+
+  /* Portfolio reel: buttons and drag to scroll */
+  var reel = document.querySelector('.reel');
+  if (reel) {
+    var step = function () {
+      var card = reel.querySelector('.pcard');
+      return card ? card.getBoundingClientRect().width + 24 : 400;
+    };
+    document.querySelectorAll('[data-reel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        reel.scrollBy({ left: btn.getAttribute('data-reel') === 'next' ? step() : -step(), behavior: 'smooth' });
+      });
+    });
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    reel.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') {
+        return;
+      }
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = reel.scrollLeft;
+      reel.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) {
+        return;
+      }
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) {
+        moved = true;
+      }
+      reel.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (down) {
+        down = false;
+        reel.classList.remove('is-dragging');
+      }
+    });
+    reel.addEventListener('click', function (e) {
+      if (moved) {
+        e.preventDefault();
+        moved = false;
+      }
+    }, true);
+    reel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { reel.scrollBy({ left: step(), behavior: 'smooth' }); }
+      if (e.key === 'ArrowLeft') { reel.scrollBy({ left: -step(), behavior: 'smooth' }); }
+    });
+  }
+
+  /* Floating "Speak to an adviser" button */
+  if (!/contact(\.html)?$/.test(window.location.pathname)) {
+    var floatCta = document.createElement('a');
+    floatCta.className = 'float-cta';
+    floatCta.href = 'contact.html';
+    floatCta.innerHTML = '<i aria-hidden="true"></i>Speak to an adviser';
+    document.body.appendChild(floatCta);
+    var footerEl = document.querySelector('.site-footer');
+    var finaleEl = document.querySelector('.finale');
+    var toggleFloat = function () {
+      var past = window.scrollY > window.innerHeight * 0.9;
+      var nearEnd = false;
+      [footerEl, finaleEl].forEach(function (el) {
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+          nearEnd = true;
+        }
+      });
+      floatCta.classList.toggle('is-on', past && !nearEnd);
+    };
+    window.addEventListener('scroll', function () { window.requestAnimationFrame(toggleFloat); }, { passive: true });
+    toggleFloat();
   }
 
   /* Footer year */
